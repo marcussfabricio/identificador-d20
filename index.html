@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#11191d"><title>D20 · Leitor de dados</title>
+  <link rel="stylesheet" href="style.css"><script defer src="tf.min.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><a class="brand" href="./"><span class="brand-icon">20</span> D20 <span class="brand-sub">/ leitor de dados</span></a><span class="privacy">Fotos processadas neste navegador</span></header>
+<main>
+  <section class="intro"><div><p class="eyebrow">SEU DADO. UMA LEITURA.</p><h1>Qual face caiu?</h1><p>Envie uma foto ou use a webcam. Enquadre a face de cima do D20 para fazer a leitura.</p></div><div class="model-status" id="modelStatus" role="status">Carregando modelo…</div></section>
+  <div class="workspace">
+    <section class="capture card" aria-labelledby="captureTitle">
+      <div class="section-head"><h2 id="captureTitle">Imagem do dado</h2><span id="sourceTag" class="tag">Nenhuma imagem</span></div>
+      <div class="toolbar"><label class="button primary" for="photoInput">Escolher foto<input id="photoInput" type="file" accept="image/*"></label><button id="startCamera">Usar webcam</button><button id="stopCamera" hidden>Desligar câmera</button></div>
+      <div class="stage" id="stage"><canvas id="preview" hidden aria-label="Imagem do dado e área de leitura. Clique para mover o recorte."></canvas><div id="empty"><div class="empty-symbol">D20</div><h3>Seu dado aparece aqui</h3><p>Arraste uma foto para esta área<br>ou escolha uma das opções acima.</p><span>Um dado por leitura · JPEG, PNG ou WebP</span></div></div>
+      <video id="video" autoplay playsinline muted hidden></video>
+      <div class="crop-tools"><label for="cropSize">Área de leitura <output id="cropValue">80%</output></label><input id="cropSize" type="range" min="15" max="100" value="80" disabled><button id="centerCrop" class="small" disabled>Centralizar</button></div>
+      <p class="hint">Clique na imagem para mover o quadrado. Use as setas do teclado com a imagem selecionada para ajustar a posição.</p>
+      <div class="capture-bottom"><button id="read" class="primary" disabled>Identificar face</button><label class="switch"><input id="autoRead" type="checkbox" checked> Leitura contínua na webcam</label></div>
+      <p id="message" class="message" role="status">Preparando o modelo enviado…</p>
+    </section>
+    <aside class="result card" aria-labelledby="resultTitle">
+      <div class="section-head"><h2 id="resultTitle">Resultado da leitura</h2><span class="tag" id="resultTag">Aguardando</span></div>
+      <div class="main-result" aria-live="polite" aria-atomic="true"><p id="resultLabel">A face identificada aparecerá aqui</p><div id="resultNumber">—</div><p id="confidence">Envie uma foto ou abra a câmera</p></div>
+      <div class="confidence-track"><div id="confidenceBar"></div></div>
+      <p class="result-note" id="resultNote">A resposta é uma estimativa do modelo. Confira o número visível no dado.</p>
+      <div class="ranking"><h3>Outras possibilidades</h3><div id="ranking"><p class="muted">As próximas duas respostas aparecem após a leitura.</p></div></div>
+      <div class="crop-preview"><canvas id="inputPreview" width="224" height="224" aria-label="Recorte analisado pelo modelo"></canvas><div><strong>O que o modelo analisou</strong><p>Este recorte é a imagem usada na última leitura.</p></div></div>
+    </aside>
+  </div>
+  <footer>Modelo do grupo · 20 faces + “Sem dado”<span>Leitura por imagem com Teachable Machine</span></footer>
+</main>
+</body></html>
